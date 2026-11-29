@@ -1,14 +1,23 @@
-# ANIX CTX
+<div align="center">
 
-![python](https://img.shields.io/badge/python-3.10%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green) [![PyPI](https://img.shields.io/pypi/v/anix-ctx)](https://pypi.org/project/anix-ctx/) ![status](https://img.shields.io/badge/status-active-success)
+# ● anix-ctx
+### *Interactive LLM Context Packager with TUI & Instant Clipboard Sync*
 
-🇬🇧 English · 🇷🇺 [Русский](README.ru.md)
+[![PyPI](https://img.shields.io/pypi/v/anix-ctx?style=for-the-badge&color=18181b)](https://pypi.org/project/anix-ctx/)
+[![Python](https://img.shields.io/badge/python-3.10%2B-18181b.svg?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-18181b.svg?style=for-the-badge)](LICENSE)
 
-Interactive terminal context packager for LLMs. Select project files in a dark neon TUI, track estimated token usage in real time, and copy a Markdown document with an ASCII directory tree directly to the clipboard.
+**English** · [Русский](README.ru.md)
 
-<p align="center">
-  <img src="assets/preview.png" alt="ANIX CTX Preview" width="900">
-</p>
+<br/>
+
+<img src="assets/preview.png" alt="anix-ctx preview" width="880" />
+
+</div>
+
+---
+
+Interactive terminal context packager for LLMs. Select project files in a TUI, track estimated token usage in real time, and copy a Markdown document with an ASCII directory tree directly to the clipboard.
 
 ```
 $ anix-ctx . --copy

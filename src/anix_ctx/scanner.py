@@ -117,18 +117,10 @@ def load_ignore_spec(root_path: Path, extra_patterns: Sequence[str] | None = Non
     if extra_patterns:
         patterns.extend(extra_patterns)
 
-    # Read .gitignore if present in root
-    gitignore_path = root_path / ".gitignore"
-    if gitignore_path.is_file():
-        try:
-            with open(gitignore_path, "r", encoding="utf-8", errors="replace") as f:
-                patterns.extend(f.read().splitlines())
-        except (OSError, PermissionError):
-            pass
-
-    # Read .ignore if present in root
-    ignore_path = root_path / ".ignore"
-    if ignore_path.is_file():
+    for ignore_name in (".gitignore", ".ignore"):
+        ignore_path = root_path / ignore_name
+        if not ignore_path.is_file():
+            continue
         try:
             with open(ignore_path, "r", encoding="utf-8", errors="replace") as f:
                 patterns.extend(f.read().splitlines())
@@ -183,12 +175,7 @@ def scan_directory(
             except (OSError, PermissionError):
                 continue
 
-            # Skip oversized files
-            if file_size > max_file_size:
-                continue
-
-            # Skip binary files
-            if is_binary_file(file_path):
+            if file_size > max_file_size or is_binary_file(file_path):
                 continue
 
             scanned_files.append(

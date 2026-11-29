@@ -142,27 +142,24 @@ class AnixCtxApp(App[None]):
         super().__init__()
         self.target_dir = target_dir.resolve()
         self.scanned_files: list[ScannedFile] = []
-        # Pre-cached character counts to avoid disk reads on every toggle
         self.char_cache: dict[Path, int] = {}
-        # Selection state: mapping from ScannedFile to bool
         self.selection_map: dict[ScannedFile, bool] = {}
-        # Mapping from Tree node ID to node data
         self.node_file_map: dict[int, ScannedFile] = {}
 
     def compose(self) -> ComposeResult:
         yield Header(show_clock=True)
         with Horizontal(id="main-container"):
             with Vertical(id="tree-pane"):
-                yield Static("📁 PROJECT FILES", classes="panel-title")
+                yield Static("PROJECT FILES", classes="panel-title")
                 yield Tree(self.target_dir.name, id="file-tree")
             with Vertical(id="info-pane"):
-                yield Static("⚡ LIVE STATS", classes="panel-title")
+                yield Static("LIVE STATS", classes="panel-title")
                 with Vertical(classes="stats-card", id="stats-widget"):
                     yield Static("", id="stat-files")
                     yield Static("", id="stat-chars")
                     yield Static("", id="stat-tokens")
                     yield Static("", id="stat-top5")
-                yield Static("🌳 ASCII TREE PREVIEW", classes="panel-title")
+                yield Static("ASCII TREE PREVIEW", classes="panel-title")
                 yield VerticalScroll(Static("", id="preview-content"), id="tree-preview")
         yield Footer()
 
@@ -207,7 +204,7 @@ class AnixCtxApp(App[None]):
             is_selected = self.selection_map.get(f, True)
             chars = self.char_cache.get(f.path, f.size)
 
-            checkbox = "[bold #00e5ff]\[x][/]" if is_selected else "[dim #8b949e]\[ ][/]"
+            checkbox = r"[bold #00e5ff]\[x][/]" if is_selected else r"[dim #8b949e]\[ ][/]"
             label = f"{checkbox} {file_name} [dim #8b949e]({format_bytes(f.size)} / ~{chars // 4} tok)[/]"
 
             leaf = parent_node.add_leaf(
@@ -224,7 +221,7 @@ class AnixCtxApp(App[None]):
         file_name = scanned_file.path.name
         chars = self.char_cache.get(scanned_file.path, scanned_file.size)
 
-        checkbox = "[bold #00e5ff]\[x][/]" if is_selected else "[dim #8b949e]\[ ][/]"
+        checkbox = r"[bold #00e5ff]\[x][/]" if is_selected else r"[dim #8b949e]\[ ][/]"
         node.set_label(
             f"{checkbox} {file_name} [dim #8b949e]({format_bytes(scanned_file.size)} / ~{chars // 4} tok)[/]"
         )
@@ -259,11 +256,11 @@ class AnixCtxApp(App[None]):
         if node != self.query_one("#file-tree", Tree).root and node.data and node.data.get("type") == "dir":
             dir_name = node.data["path"].split("/")[-1]
             if selected_sub == total_sub and total_sub > 0:
-                box = "[bold #00e5ff]\[x][/]"
+                box = r"[bold #00e5ff]\[x][/]"
             elif selected_sub == 0:
-                box = "[dim #8b949e]\[ ][/]"
+                box = r"[dim #8b949e]\[ ][/]"
             else:
-                box = "[bold #00e5ff]\[-][/]"
+                box = r"[bold #00e5ff]\[-][/]"
             node.set_label(f"{box} 📁 [bold]{dir_name}/[/] [dim #8b949e]({selected_sub}/{total_sub})[/]")
 
         return selected_sub, total_sub
@@ -277,7 +274,6 @@ class AnixCtxApp(App[None]):
         total_chars = sum(self.char_cache.get(f.path, 0) for f in selected_files)
         total_tokens = estimate_tokens(total_chars)
 
-        # Update stats widgets
         self.query_one("#stat-files", Static).update(
             f"[#8b949e]Selected Files:[/] [bold #00e5ff]{total_selected}[/] / {total_files}"
         )

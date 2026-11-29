@@ -1,14 +1,23 @@
-# ANIX CTX
+<div align="center">
 
-![python](https://img.shields.io/badge/python-3.10%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green) [![PyPI](https://img.shields.io/pypi/v/anix-ctx)](https://pypi.org/project/anix-ctx/) ![status](https://img.shields.io/badge/status-active-success)
+# ● anix-ctx
+### *Интерактивный упаковщик контекста проектов для LLM с TUI и буфером обмена*
 
-🇷🇺 Русский · 🇬🇧 [English](README.md)
+[![PyPI](https://img.shields.io/pypi/v/anix-ctx?style=for-the-badge&color=18181b)](https://pypi.org/project/anix-ctx/)
+[![Python](https://img.shields.io/badge/python-3.10%2B-18181b.svg?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-18181b.svg?style=for-the-badge)](LICENSE)
 
-Интерактивный консольный упаковщик контекста проекта для LLM (Claude, ChatGPT, Gemini). Позволяет визуально выбирать нужные файлы через TUI, отслеживать расход токенов в реальном времени и копировать готовый Markdown с ASCII-деревом прямо в буфер обмена.
+[English](README.md) · **Русский**
 
-<p align="center">
-  <img src="assets/preview.png" alt="ANIX CTX Preview" width="900">
-</p>
+<br/>
+
+<img src="assets/preview.png" alt="anix-ctx preview" width="880" />
+
+</div>
+
+---
+
+Интерактивный консольный упаковщик контекста проекта для LLM. Позволяет визуально выбирать нужные файлы через TUI, отслеживать расход токенов в реальном времени и копировать готовый Markdown с ASCII-деревом прямо в буфер обмена.
 
 ```
 $ anix-ctx . --copy

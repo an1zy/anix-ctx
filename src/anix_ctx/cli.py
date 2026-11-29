@@ -54,7 +54,7 @@ def run_headless(target_dir: Path, copy_to_clipboard: bool, output_file: str | N
     """Run non-interactive context generation and copy or write output."""
     files = scan_directory(target_dir)
     if not files:
-        print(f"⚡ [ANIX CTX] No matching files found in: {target_dir}", file=sys.stderr)
+        print(f"[ANIX CTX] No matching files found in: {target_dir}", file=sys.stderr)
         return 1
 
     stats = calculate_stats(files)
@@ -64,11 +64,11 @@ def run_headless(target_dir: Path, copy_to_clipboard: bool, output_file: str | N
         try:
             pyperclip.copy(formatted)
             print(
-                f"⚡ [ANIX CTX] Copied {stats.file_count} files "
+                f"[ANIX CTX] Copied {stats.file_count} files "
                 f"(~{stats.approx_tokens:,} tokens, {stats.char_count:,} chars) to clipboard!"
             )
         except Exception as exc:
-            print(f"⚡ [ANIX CTX] Clipboard error: {exc}", file=sys.stderr)
+            print(f"[ANIX CTX] Clipboard error: {exc}", file=sys.stderr)
             return 1
 
     if output_file:
@@ -78,11 +78,11 @@ def run_headless(target_dir: Path, copy_to_clipboard: bool, output_file: str | N
             with open(out_path, "w", encoding="utf-8", errors="replace") as f:
                 f.write(formatted)
             print(
-                f"⚡ [ANIX CTX] Saved {stats.file_count} files "
+                f"[ANIX CTX] Saved {stats.file_count} files "
                 f"(~{stats.approx_tokens:,} tokens) to: {out_path.name}"
             )
         except Exception as exc:
-            print(f"⚡ [ANIX CTX] File write error: {exc}", file=sys.stderr)
+            print(f"[ANIX CTX] File write error: {exc}", file=sys.stderr)
             return 1
 
     return 0
@@ -95,11 +95,11 @@ def main() -> None:
 
     target_dir = Path(args.path).resolve()
     if not target_dir.exists():
-        print(f"⚡ [ANIX CTX] Error: Directory does not exist: {target_dir}", file=sys.stderr)
+        print(f"[ANIX CTX] Error: Directory does not exist: {target_dir}", file=sys.stderr)
         sys.exit(1)
 
     if not target_dir.is_dir():
-        print(f"⚡ [ANIX CTX] Error: Path is not a directory: {target_dir}", file=sys.stderr)
+        print(f"[ANIX CTX] Error: Path is not a directory: {target_dir}", file=sys.stderr)
         sys.exit(1)
 
     # Check for headless execution
